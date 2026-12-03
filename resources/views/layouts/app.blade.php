@@ -81,7 +81,8 @@
                 </a>
                 <a href="{{ route('balls.calendar') }}" class="header-nav-link {{ request()->routeIs('balls.calendar') ? 'is-current' : '' }}" @if(request()->routeIs('balls.calendar')) aria-current="page" @endif>
                     <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                    <span>ボールカレンダー</span>
+                    <span class="header-nav-label-long">ボールカレンダー</span>
+                    <span class="header-nav-label-short">カレンダー</span>
                 </a>
                 <a href="{{ route('subjects.index') }}" class="header-nav-link {{ request()->routeIs('subjects.*') ? 'is-current' : '' }}" @if(request()->routeIs('subjects.*')) aria-current="page" @endif>
                     <i class="fas fa-layer-group" aria-hidden="true"></i>
@@ -89,7 +90,8 @@
                 </a>
                 <a href="{{ route('chatwork.index') }}" class="header-nav-link {{ request()->routeIs('chatwork.*') ? 'is-current' : '' }}" @if(request()->routeIs('chatwork.*')) aria-current="page" @endif>
                     <i class="fas fa-user-friends" aria-hidden="true"></i>
-                    <span>社員管理</span>
+                    <span class="header-nav-label-long">社員管理</span>
+                    <span class="header-nav-label-short">社員</span>
                 </a>
             </nav>
 

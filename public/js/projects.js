@@ -250,15 +250,6 @@ function setupTopicPlates() {
         return;
     }
 
-    const selectRow = (row) => {
-        page.querySelectorAll('.topic-row.is-selected').forEach((item) => {
-            if (item !== row) {
-                item.classList.remove('is-selected');
-            }
-        });
-        row.classList.add('is-selected');
-    };
-
     page.addEventListener('click', (event) => {
         if (!plainPrimaryClick(event)) {
             return;
@@ -266,24 +257,7 @@ function setupTopicPlates() {
 
         const row = event.target.closest('.topic-row');
 
-        if (!row || !page.contains(row)) {
-            page.querySelectorAll('.topic-row.is-selected').forEach((item) => {
-                item.classList.remove('is-selected');
-            });
-            return;
-        }
-
-        if (topicPlateControl(event.target)) {
-            return;
-        }
-
-        selectRow(row);
-    });
-
-    page.addEventListener('dblclick', (event) => {
-        const row = event.target.closest('.topic-row');
-
-        if (!row || !page.contains(row) || topicPlateControl(event.target) || !plainPrimaryClick(event)) {
+        if (!row || !page.contains(row) || topicPlateControl(event.target)) {
             return;
         }
 
