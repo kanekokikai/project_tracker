@@ -221,26 +221,7 @@
                         @endif
                     </div>
                 @endif
-                @php
-                    $latestHistory = $project->histories->last();
-                    $latestAttachment = $logAttachments->last();
-                    $latestIsAttachment = $latestAttachment && (
-                        $latestHistory === null
-                        || ($latestAttachment->uploaded_at && $latestHistory->created_at && $latestAttachment->uploaded_at->greaterThan($latestHistory->created_at))
-                    );
-                @endphp
                 @if ($project->histories->isNotEmpty() || $logAttachments->isNotEmpty())
-                    <p class="room-latest">
-                        @if ($latestIsAttachment)
-                            <span class="room-latest-label">最後の添付</span>
-                            <span class="room-latest-name">{{ $latestAttachment->original_file_name }}</span>
-                            <time datetime="{{ $latestAttachment->uploaded_at->toIso8601String() }}">{{ $latestAttachment->uploaded_at->format('Y/n/j') }} {{ $latestAttachment->uploaded_at->format('H:i') }}</time>
-                        @else
-                            <span class="room-latest-label">最後の発言</span>
-                            <span class="room-latest-name">{{ trim((string) $latestHistory->author) !== '' ? $latestHistory->author : '不明' }}</span>
-                            <time datetime="{{ $latestHistory->created_at->toIso8601String() }}">{{ $latestHistory->created_at->format('Y/n/j') }} {{ $latestHistory->created_at->format('H:i') }}</time>
-                        @endif
-                    </p>
                     @include('projects.partials.history-list', [
                         'histories' => $project->histories,
                         'logAttachments' => $logAttachments,

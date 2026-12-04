@@ -5624,36 +5624,6 @@ body:has(.home-page) {
   overflow: hidden;
 }
 
-.room-latest {
-  display: flex;
-  align-items: baseline;
-  gap: 0.55rem;
-  margin: 0;
-  padding: 0.6rem 0.95rem;
-  background: #f7f8fa;
-  border-bottom: 1px solid rgba(210, 210, 215, 0.85);
-  font-size: 0.75rem;
-  line-height: 1.3;
-  color: var(--apple-secondary);
-}
-
-.room-latest-label {
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.room-latest-name {
-  min-width: 0;
-  color: var(--apple-dark);
-  font-weight: 650;
-}
-
-.room-latest time {
-  margin-left: auto;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
 .line-chat .room-empty {
   margin: 0;
   padding: 0.95rem;
@@ -5663,7 +5633,7 @@ body:has(.home-page) {
 .room-page .project-history {
   margin: 0;
   padding: 0;
-  max-height: min(36rem, 68vh);
+  max-height: min(38.2rem, calc(68vh + 2.2rem));
   background: #fff;
   border: none;
   border-radius: 8px;

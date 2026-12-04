@@ -46,82 +46,24 @@ function scrollRoomTarget(target, placement) {
     });
 }
 
-function roomLogIsNewer(item, newest) {
-    const at = item.dataset.logAt || '';
-    const newestAt = newest.dataset.logAt || '';
-
-    if (at !== newestAt) {
-        return at > newestAt;
-    }
-
-    const itemIsAttachment = item.dataset.logKind === 'attachment';
-    const newestIsAttachment = newest.dataset.logKind === 'attachment';
-
-    if (itemIsAttachment !== newestIsAttachment) {
-        return !itemIsAttachment;
-    }
-
-    return Number(item.dataset.logTie || 0) > Number(newest.dataset.logTie || 0);
-}
-
-function syncRoomLatest(chat) {
+function syncRoomLog(chat) {
     if (!chat) {
         return;
     }
 
-    const items = chat.querySelectorAll('[data-log-at]');
-    let latest = chat.querySelector('.room-latest');
-
-    if (items.length === 0) {
-        latest?.remove();
-        chat.querySelector('.project-history')?.remove();
-
-        if (!chat.querySelector('.room-empty')) {
-            const empty = document.createElement('p');
-            empty.className = 'room-empty';
-            empty.textContent = 'まだ議事ログはありません。';
-            const form = document.getElementById('roomCommentForm');
-            chat.insertBefore(empty, form);
-        }
-
+    if (chat.querySelector('[data-log-at]')) {
         return;
     }
 
-    let newest = items[0];
+    chat.querySelector('.project-history')?.remove();
 
-    items.forEach((item) => {
-        if (roomLogIsNewer(item, newest)) {
-            newest = item;
-        }
-    });
-
-    if (!latest) {
-        latest = document.createElement('p');
-        latest.className = 'room-latest';
-        const anchor = chat.querySelector('.project-history')
-            || chat.querySelector('.room-empty')
-            || document.getElementById('roomCommentForm');
-        chat.insertBefore(latest, anchor);
+    if (!chat.querySelector('.room-empty')) {
+        const empty = document.createElement('p');
+        empty.className = 'room-empty';
+        empty.textContent = 'まだ議事ログはありません。';
+        const form = document.getElementById('roomCommentForm');
+        chat.insertBefore(empty, form);
     }
-
-    latest.replaceChildren();
-
-    const label = document.createElement('span');
-    label.className = 'room-latest-label';
-    label.textContent = newest.dataset.logKind === 'attachment' ? '最後の添付' : '最後の発言';
-
-    const name = document.createElement('span');
-    name.className = 'room-latest-name';
-    name.textContent = newest.dataset.logName || '不明';
-
-    const time = document.createElement('time');
-
-    if (newest.dataset.logAt) {
-        time.dateTime = newest.dataset.logAt;
-    }
-
-    time.textContent = `${newest.dataset.logDate || ''} ${newest.dataset.logTime || ''}`.trim();
-    latest.append(label, name, time);
 }
 
 function ensureRoomLog(chat) {
@@ -234,7 +176,7 @@ window.removeRoomHistory = function (historyId) {
 
     const chat = item.closest('.line-chat');
     item.remove();
-    syncRoomLatest(chat);
+    syncRoomLog(chat);
 
     return true;
 };
@@ -773,7 +715,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 const log = ensureRoomLog(chat);
                 log.insertAdjacentHTML('beforeend', response.html);
-                syncRoomLatest(chat);
                 log.scrollTop = log.scrollHeight;
 
                 if (commentField) {

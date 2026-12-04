@@ -35,26 +35,25 @@ document.addEventListener('DOMContentLoaded', () => {
     function appendRoomAttachment(html) {
         const chat = document.querySelector('.room-page .line-chat');
 
-        if (!html || !chat || typeof ensureRoomLog !== 'function' || typeof syncRoomLatest !== 'function') {
+        if (!html || !chat || typeof ensureRoomLog !== 'function') {
             return;
         }
 
         const log = ensureRoomLog(chat);
         log.insertAdjacentHTML('beforeend', html);
-        syncRoomLatest(chat);
         log.scrollTop = log.scrollHeight;
     }
 
     function removeRoomAttachment(attachmentId) {
         const item = document.querySelector(`.room-page .history-item[data-attachment-id="${attachmentId}"]`);
 
-        if (!item || typeof syncRoomLatest !== 'function') {
+        if (!item || typeof syncRoomLog !== 'function') {
             return;
         }
 
         const chat = item.closest('.line-chat');
         item.remove();
-        syncRoomLatest(chat);
+        syncRoomLog(chat);
     }
 
     function updateAttachmentIcon(projectId, hasAttachments) {
