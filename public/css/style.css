@@ -5401,6 +5401,13 @@ body:has(.home-page) {
   font-size: 0.86rem;
 }
 
+.room-open-ball .ball-mark {
+  flex-shrink: 0;
+  color: var(--apple-primary);
+  font-size: 1rem;
+  line-height: 1;
+}
+
 .room-open-ball .ball-task {
   flex: 1 1 auto;
   min-width: 0;

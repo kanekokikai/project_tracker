@@ -17,7 +17,7 @@
     data-held="{{ $holds ? '1' : '0' }}"
     data-due-arrived="{{ $arrived ? '1' : '0' }}"
     @if ($isAuto) data-auto-return="1" @endif>
-    <span class="ball-mark" aria-hidden="true">●</span>
+    <span class="ball-mark" aria-hidden="true"><i class="fas fa-baseball-ball"></i></span>
     <span class="ball-who">{{ $who }}</span>
     <span class="ball-due">{{ $dueLabel }}</span>
     <span class="ball-task" title="{{ $primary->task }}">{{ $primary->task }}</span>
