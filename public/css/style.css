@@ -7302,5 +7302,27 @@ tbody .cal-topic {
     overflow: hidden;
     text-overflow: ellipsis;
   }
+
+  .room-compose[data-mode="return"],
+  .room-compose[data-mode="throw"] {
+    flex-wrap: wrap;
+  }
+
+  .room-compose[data-mode="return"] .room-compose-field,
+  .room-compose[data-mode="throw"] .room-compose-field {
+    flex: 1 0 100%;
+    width: 100%;
+    order: -1;
+  }
+
+  .room-page .room-compose[data-mode="return"] textarea.form-control,
+  .room-page .room-compose[data-mode="throw"] textarea.form-control {
+    width: 100% !important;
+  }
+
+  .room-send--words {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
 }
 
